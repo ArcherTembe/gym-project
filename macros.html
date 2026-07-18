@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Macro Calculator - TrainMz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f0f0f;
+            color: orangered;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: orangered;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        .result {
+            margin-top: 15px;
+            background: #2a2a2a;
+            padding: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Macro Calculator</h2>
+
+    <input type="number" id="age" placeholder="Age">
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="number" id="height" placeholder="Height (cm)">
+
+    <select id="activity">
+        <option value="1.2">Sedentary</option>
+        <option value="1.375">Lightly active</option>
+        <option value="1.55">Moderately active</option>
+        <option value="1.725">Very active</option>
+    </select>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let age = document.getElementById("age").value;
+    let weight = document.getElementById("weight").value;
+    let height = document.getElementById("height").value;
+    let activity = document.getElementById("activity").value;
+
+    if (!age || !weight || !height) {
+        document.getElementById("result").innerHTML = "Please fill all fields.";
+        return;
+    }
+
+    // Basic BMR (Mifflin-St Jeor simplified male formula)
+    let bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+
+    let calories = bmr * activity;
+
+    // Macros (simple fitness split)
+    let protein = weight * 2; // 2g per kg
+    let fats = weight * 1;    // 1g per kg
+    let carbs = (calories - (protein * 4 + fats * 9)) / 4;
+
+    document.getElementById("result").innerHTML = `
+        <strong>Calories:</strong> ${Math.round(calories)} kcal <br>
+        <strong>Protein:</strong> ${Math.round(protein)} g <br>
+        <strong>Fats:</strong> ${Math.round(fats)} g <br>
+        <strong>Carbs:</strong> ${Math.round(carbs)} g
+    `;
+}
+</script>
+
+</body>
+</html>
