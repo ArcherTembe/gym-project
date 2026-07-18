@@ -139,18 +139,8 @@
     /*------------------
         Barfiller
     --------------------*/
-    $('#bar1').barfiller({
-        barColor: '#ffffff',
-        duration: 2000
-    });
-    $('#bar2').barfiller({
-        barColor: '#ffffff',
-        duration: 2000
-    });
-    $('#bar3').barfiller({
-        barColor: '#ffffff',
-        duration: 2000
-    });
+    // Bar elements not used on services page
+    // Removed barfiller initialization
 
     $('.table-controls ul li').on('click', function () {
         var tsfilter = $(this).data('tsfilter');
